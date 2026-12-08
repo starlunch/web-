@@ -11,6 +11,9 @@
   const viewer = document.querySelector('#viewer');
   const canView = typeof viewer?.showModal === 'function';
   const viewerImage = document.querySelector('#viewer-image');
+  const imageNav = viewer.querySelector('.image-nav');
+  const imageCaption = document.querySelector('#image-caption');
+  const koreanTitle = document.querySelector('#viewer-ko');
   const closeButton = viewer?.querySelector('[data-action="close"]');
   const previousButton = viewer?.querySelector('[data-action="previous"]');
   const nextButton = viewer?.querySelector('[data-action="next"]');
@@ -22,6 +25,8 @@
   let returnEntry = null;
   let closing = false;
   let previousOverflow = '';
+  let views = [];
+  let viewIndex = 0;
 
   function titleOf(card) {
     return card.querySelector('.work-title').textContent.trim();
@@ -56,9 +61,10 @@
     const card = cards[featuredIndex];
     const title = titleOf(card);
     feature.href = card.href;
+    feature.classList.toggle('motif-card', card.classList.contains('motif-card'));
     feature.setAttribute('aria-label', title + ' 작품 상세 보기');
     featureImage.removeAttribute('srcset');
-    featureImage.src = card.getAttribute('href').replace(/\.webp$/i, '-640.webp');
+    featureImage.src = card.querySelector('img').src;
     featureImage.alt = card.querySelector('img').alt;
     featureTitle.textContent = title;
     featurePosition.textContent = countLabel(featuredIndex, cards.length);
@@ -95,14 +101,30 @@
   }
   feature?.addEventListener('click', event => openFromLink(event, cards[featuredIndex], 'all'));
 
+  function showImage(index) {
+    viewIndex = (index + views.length) % views.length;
+    const image = views[viewIndex];
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+    imageCaption.textContent = countLabel(viewIndex, views.length) + ' · ' + image.alt;
+  }
+
+  for (const button of imageNav.querySelectorAll('[data-image-step]')) {
+    button.addEventListener('click', () => showImage(viewIndex + Number(button.dataset.imageStep)));
+  }
+
   function showCard(card, entry) {
     selectedCard = card;
     returnEntry = entry;
     const sequence = cardsIn(entry.filter);
-    viewerImage.src = card.href;
-    viewerImage.alt = card.querySelector('img').alt;
-    document.querySelector('#viewer-type').textContent = card.dataset.type;
+    views = card.dataset.views ? JSON.parse(card.dataset.views) : [{ src: card.href, alt: card.querySelector('img').alt }];
+    imageNav.hidden = views.length < 2;
+    viewer.classList.toggle('motif-card', card.classList.contains('motif-card'));
+    showImage(0);
+    document.querySelector('#viewer-type').textContent = [card.dataset.type, card.dataset.series].filter(Boolean).join(' · ');
     document.querySelector('#viewer-title').textContent = titleOf(card);
+    koreanTitle.textContent = card.dataset.titleKo || '';
+    koreanTitle.hidden = !card.dataset.titleKo;
     document.querySelector('#viewer-description').textContent = card.dataset.description;
     document.querySelector('#viewer-count').textContent = countLabel(sequence.indexOf(card), sequence.length);
     previousButton.disabled = nextButton.disabled = sequence.length < 2;
