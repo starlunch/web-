@@ -164,11 +164,16 @@ h2 { font-size: clamp(48px, 5.7vw, 92px); line-height: 1; letter-spacing: -.068e
 .work-title { font-size: clamp(23px, 2.25vw, 37px); line-height: 1.18; letter-spacing: -.045em; margin-top: 5px; }
 .work-arrow { color: var(--lime); font-size: 22px; line-height: 1.2; }
 .about { padding-block: clamp(56px, 7vw, 108px); background: #e9e7dc; color: #24271e; }
-.about-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 8vw; }
+.about-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "portrait heading" "portrait bio"; align-content: center; align-items: start; column-gap: clamp(32px, 6vw, 100px); row-gap: 30px; }
+.about-heading { grid-area: heading; align-self: end; }
+.about-heading h1 { margin: 12px 0 0; font-size: clamp(54px, 6.5vw, 100px); line-height: .98; }
+.bio { grid-area: bio; }
+.masthead [aria-current="page"] { color: var(--lime); }
 .about .section-label, .profile .label { color: #565a4c; }
-.about h2 em, .bio-lead em { color: #4b5d37; }
-.profile { gap: 16px; margin-top: 32px; }
-.profile img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+.about h1 em, .bio-lead em { color: #4b5d37; }
+.profile { grid-area: portrait; display: block; width: min(100%, 520px); }
+.profile img { width: 100%; height: auto; }
+.profile figcaption { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid #b7baab; padding-block: 10px; }
 .profile strong, .profile .label { display: block; }
 .profile strong { font-size: 1.12rem; font-weight: 600; }
 .profile .label { margin-top: 3px; }
@@ -265,13 +270,7 @@ h2 { font-size: clamp(48px, 5.7vw, 92px); line-height: 1; letter-spacing: -.068e
   .filters { margin-top: 19px; }
   .filters button { padding-inline: 14px; }
   .work-grid { margin-top: 20px; }
-  .about-layout { grid-template-columns: 1fr; gap: 24px; }
-  .about-layout > div:first-child { position: relative; }
-  .about h2 { max-width: calc(100% - 92px); }
-  .profile { display: block; position: absolute; right: 0; bottom: 0; margin: 0; text-align: center; }
-  .profile img { width: 62px; height: 62px; margin: 0 auto 4px; }
-  .profile strong { font-size: .88rem; }
-  .profile .label { font-size: .57rem; }
+  .about-layout { grid-template-columns: 1fr; grid-template-areas: "heading" "portrait" "bio"; gap: 24px; }
   .viewer-shell { grid-template-columns: 1fr; }
   .viewer-art { padding: 10px; }
   #viewer-image { height: min(45vh, 450px); height: min(45dvh, 450px); }
