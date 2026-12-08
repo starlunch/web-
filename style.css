@@ -6,6 +6,7 @@
   --rule: #45483b;
   --lime: #c9f36a;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --lotus-serif: "Noto Serif CJK KR", "Noto Serif KR", "AppleMyungjo", "Batang", "Songti SC", serif;
   --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
 }
@@ -69,11 +70,9 @@ img { display: block; max-width: 100%; }
 .opening-title {
   margin: 0;
   color: #e2dfcd;
-  font: 400 clamp(50px, min(20vw, 10vh), 94px)/.85 "Pinyon Script", "Snell Roundhand", Georgia, serif;
+  font-size: clamp(80px, min(28vw, 16vh), 142px);
 }
-.opening-title > span { display: block; }
 .opening-title:focus { outline: none; }
-.opening-title > span:nth-child(2) { margin-left: .42em; }
 .opening-title .opening-year {
   display: flex;
   align-items: center;
@@ -122,8 +121,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--lime); outline-
 .header-inner, .footer-inner, .masthead nav, .feature figcaption, .feature-label, .feature-controls, .section-heading, .work-meta, .profile, .viewer-bar, .viewer-nav { display: flex; align-items: center; }
 .header-inner, .footer-inner, .feature figcaption, .section-heading, .work-meta, .viewer-bar, .viewer-nav { justify-content: space-between; }
 .header-inner { min-height: 66px; }
-.wordmark { display: inline-flex; align-items: baseline; gap: 7px; padding-block: 5px; font: italic 32px/1.3 var(--serif); letter-spacing: -.075em; }
-.wordmark span { color: var(--muted); font: 12px/1.5 var(--mono); letter-spacing: .005em; }
+.wordmark, .lotus-title { display: inline-flex; align-items: baseline; gap: .12em; font-family: var(--lotus-serif); font-weight: 400; line-height: 1.1; letter-spacing: 0; }
+.wordmark { gap: 6px; padding-block: 5px; font-size: 32px; }
+.wordmark small { color: var(--muted); font-size: 12px; }
+.lotus-title small { color: var(--lime); font-size: .19em; }
 .masthead nav { gap: clamp(18px, 2.3vw, 38px); }
 .masthead nav a, .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; }
 .hero { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 6vw, 100px); align-items: center; padding-block: clamp(54px, 6.8vw, 106px); }
@@ -131,6 +132,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--lime); outline-
 .exhibition-label span { color: var(--lime); font: 24px/1 Georgia, serif; }
 h1, h2, .work-title, .feature-label i, .bio-lead { font-family: var(--serif); font-weight: 400; }
 h1 { margin: 31px 0 24px; font-size: clamp(78px, 8.85vw, 145px); line-height: .85; letter-spacing: -.078em; }
+.hero .lotus-title { font: 400 clamp(92px, 13vw, 190px)/1.08 var(--lotus-serif); letter-spacing: 0; }
 h1 em, h2 em, .bio-lead em { color: var(--lime); }
 .intro, .bio p, #viewer-description { word-break: keep-all; overflow-wrap: break-word; }
 .intro { max-width: 26rem; color: var(--muted); font-size: clamp(.92rem, 1.1vw, 1.02rem); line-height: 1.85; }
@@ -183,6 +185,8 @@ h2 { font-size: clamp(48px, 5.7vw, 92px); line-height: 1; letter-spacing: -.068e
 .facts > div { border-top: 1px solid #b7baab; padding-top: 10px; }
 .facts dt { font-weight: 700; margin-bottom: 6px; font-size: .81rem; }
 .facts dd { color: #464b3d; font-size: .86rem; }
+.facts a { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.facts a:focus-visible { outline-color: #4b5d37; }
 .footer-inner { gap: 14px; min-height: 76px; padding-bottom: env(safe-area-inset-bottom); color: var(--muted); }
 .footer-inner .label { font-size: .66rem; }
 .footer-inner a { gap: 10px; }
