@@ -19,7 +19,7 @@
   const nextButton = viewer?.querySelector('[data-action="next"]');
   const stateKey = 'yeonwooGallery';
 
-  let activeFilter = 'all';
+  let activeFilter = 'pattern';
   let featuredIndex = 0;
   let selectedCard = null;
   let returnEntry = null;
@@ -55,6 +55,7 @@
   for (const button of filters) {
     button.addEventListener('click', () => applyFilter(button.dataset.filter));
   }
+  applyFilter(activeFilter);
 
   function setFeatured(index) {
     featuredIndex = (index + cards.length) % cards.length;
@@ -171,9 +172,13 @@
     let entry = history.state?.[stateKey];
     if (!entry) {
       // Give visitors following a shared artwork link a gallery entry to return to.
-      entry = { opener: card.id, filter: 'all', direct: true };
+      entry = { opener: card.id, filter: card.dataset.category, direct: true };
       history.replaceState(history.state, '', '#works');
       history.pushState({ ...history.state, [stateKey]: entry }, '', hashFor(card));
+    }
+    if (entry.opener !== feature?.id) {
+      entry = { ...entry, filter: card.dataset.category };
+      applyFilter(entry.filter);
     }
     showCard(card, entry);
   }
